@@ -100,7 +100,7 @@
 </nav>
 <main>
 <section class="hero" id="home">
-  <video muted loop playsinline preload="metadata" poster="hero-gclub-poster.jpg" aria-hidden="true" src="hero-gclub.mp4"></video>
+  <img class="hero-media" src="hero-gclub-poster.jpg" alt="" fetchpriority="high">
   <div class="center">
     <h1 class="wide">Детейлинг в&nbsp;Мытищах</h1>
     <p><a class="hero-address" href="#contact">Волковское шоссе, 5А, стр. 1</a></p>
@@ -111,7 +111,6 @@
     <a href="#request" data-care="2">Химчистка салона</a>
     <a href="#request" data-care="4">Дооснащение</a>
   </div>
-  <button class="video-toggle" type="button" aria-label="Приостановить видео" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M6 4v12M14 4v12"/><path class="play" d="M7 4l8 6-8 6Z"/></svg></button>
 </section>
 
 <section id="services">
@@ -277,28 +276,6 @@
 </dialog>
 
 <script>
-const heroVideo = document.querySelector('.hero video');
-const videoToggle = document.querySelector('.video-toggle');
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-function syncVideo() {
-  if (reduceMotion.matches) { heroVideo.pause(); videoToggle.setAttribute('aria-pressed','true'); }
-  else if (videoToggle.getAttribute('aria-pressed') !== 'true') heroVideo.play().catch(() => {});
-  syncVideoButton();
-}
-function syncVideoButton() {
-  const paused = heroVideo.paused;
-  videoToggle.setAttribute('aria-pressed', String(paused));
-  videoToggle.setAttribute('aria-label', paused ? 'Включить видео' : 'Приостановить видео');
-}
-videoToggle.addEventListener('click', () => {
-  if (heroVideo.paused) heroVideo.play().catch(() => {}); else heroVideo.pause();
-  syncVideoButton();
-});
-heroVideo.addEventListener('play', syncVideoButton);
-heroVideo.addEventListener('pause', syncVideoButton);
-reduceMotion.addEventListener?.('change', syncVideo);
-syncVideo();
-
 const navDrops = [...document.querySelectorAll('.nav-drop')];
 document.addEventListener('click', event => {
   navDrops.forEach(drop => { if (drop.open && !drop.contains(event.target)) drop.open = false; });
