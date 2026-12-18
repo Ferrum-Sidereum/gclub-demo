@@ -112,10 +112,11 @@ body.menu-open { overflow:hidden }
 .service-list { display:grid; gap:8px; margin-top:48px }
 .service {
   display:flex; align-items:center; gap:44px; min-height:126px; padding:32px 40px; border:1px solid #262629; border-radius:8px;
-  background:linear-gradient(90deg,#080809e8,#141417b8 42%,#14141760),var(--shot) center/cover;
   overflow:hidden; position:relative; isolation:isolate;
 }
-.service::after { content:''; position:absolute; inset:0; z-index:-1; background:inherit; transition:transform .55s ease,filter .55s ease }
+.service::before,.service::after { content:''; position:absolute; inset:0; pointer-events:none }
+.service::before { z-index:-1; background:linear-gradient(90deg,#080809e8,#141417a6 42%,#1414174d) }
+.service::after { z-index:-2; background:var(--shot) var(--pos,center)/cover; transition:transform .55s ease,filter .55s ease }
 .service:hover::after { transform:scale(1.025); filter:brightness(1.14) }
 .service h3 { width:290px; flex:none; font-size:25px; line-height:1.2; font-weight:500; letter-spacing:0 }
 .service h3 span { display:inline-block }
@@ -135,7 +136,7 @@ body.menu-open { overflow:hidden }
 
 .studio {
   min-height:610px; display:grid; place-items:center; text-align:center; padding:80px var(--edge); position:relative; isolation:isolate;
-  background:linear-gradient(#0808099e,#080809b8),url(lounge.webp) center/cover;
+  background:linear-gradient(#0808099e,#080809b8),url(gclub-studio.webp) center/cover;
 }
 .studio-content { min-width:0; width:100%; max-width:810px; display:flex; flex-direction:column; align-items:center }
 .large { font-size:40px; line-height:50px; transform-origin:center }
@@ -172,7 +173,7 @@ details p { max-width:700px; margin:0 0 22px; color:#bab9b5; font-size:14px; lin
 
 .collection {
   min-height:376px; display:grid; place-items:center; text-align:center; padding:90px var(--edge);
-  background:linear-gradient(#0808098c,#080809ad),url(collection.webp) center/cover;
+  background:linear-gradient(#0808098c,#080809ad),url(gclub-banner.webp) center 55%/cover;
 }
 .collection>div{min-width:0;width:100%;display:flex;flex-direction:column;align-items:center;max-width:700px}
 .collection h2 { max-width:90%; text-wrap:balance }
